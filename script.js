@@ -1,0 +1,163 @@
+const canvas = document.getElementById("galaxy");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let stars = [];
+let particles = [];
+let mouse = { x: -1000, y: -1000 };
+let angle = 0;
+
+function resize() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  stars = [];
+
+  for (let i = 0; i < 250; i++) {
+    stars.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 1.8 + 0.3,
+      alpha: Math.random(),
+      speed: Math.random() * 0.02 + 0.005
+    });
+  }
+}
+
+function drawStars() {
+  stars.forEach(star => {
+    star.alpha += star.speed;
+
+    const glow = (Math.sin(star.alpha) + 1) / 2;
+
+    ctx.beginPath();
+    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+
+    ctx.fillStyle = `rgba(220, 200, 255, ${glow})`;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = "#a855f7";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+}
+
+function drawGalaxy() {
+  const cx = width / 2;
+  const cy = height / 2;
+
+  const gradient = ctx.createRadialGradient(
+    cx, cy, 0,
+    cx, cy, Math.min(width, height) * 0.42
+  );
+
+  gradient.addColorStop(0, "rgba(190,130,255,0.20)");
+  gradient.addColorStop(0.3, "rgba(110,60,200,0.13)");
+  gradient.addColorStop(1, "rgba(20,5,50,0)");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, width, height);
+
+  for (let arm = 0; arm < 3; arm++) {
+    for (let i = 0; i < 180; i++) {
+      const distance = Math.random() * 1;
+
+      const radius = distance * Math.min(width, height) * 0.35;
+
+      const theta =
+        distance * 5 + angle + arm * (Math.PI * 2 / 3);
+
+      const spread = (Math.random() - 0.5) * 0.6;
+
+      const x = cx + Math.cos(theta + spread) * radius;
+      const y = cy + Math.sin(theta + spread) * radius * 0.55;
+
+      ctx.beginPath();
+      ctx.arc(x, y, Math.random() * 1.3, 0, Math.PI * 2);
+
+      ctx.fillStyle = `rgba(200,160,255,${1 - distance})`;
+      ctx.fill();
+    }
+  }
+}
+
+function createBurst(x, y) {
+  for (let i = 0; i < 35; i++) {
+    const direction = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 3 + 1;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(direction) * speed,
+      vy: Math.sin(direction) * speed,
+      life: 1
+    });
+  }
+}
+
+function drawParticles() {
+  particles.forEach((p, index) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life -= 0.015;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+
+    ctx.fillStyle = `rgba(220,180,255,${p.life})`;
+    ctx.fill();
+
+    if (p.life <= 0) {
+      particles.splice(index, 1);
+    }
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+
+  angle += 0.002;
+
+  drawGalaxy();
+  drawStars();
+
+  // Light follows the mouse
+  const glow = ctx.createRadialGradient(
+    mouse.x, mouse.y, 0,
+    mouse.x, mouse.y, 120
+  );
+
+  glow.addColorStop(0, "rgba(170,100,255,0.15)");
+  glow.addColorStop(1, "rgba(170,100,255,0)");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, width, height);
+
+  drawParticles();
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", resize);
+
+window.addEventListener("pointermove", event => {
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
+});
+
+window.addEventListener("pointerdown", event => {
+  createBurst(event.clientX, event.clientY);
+});
+
+document.getElementById("exploreBtn").addEventListener("click", () => {
+  createBurst(width / 2, height / 2);
+});
+
+resize();
+animate();
