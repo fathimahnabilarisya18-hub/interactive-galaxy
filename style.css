@@ -63,3 +63,51 @@ button:hover {
   transform: scale(1.08);
   box-shadow: 0 0 35px #c084fc;
 }
+/* UNIVERSE EXPLORATION */
+.hidden {
+  display: none !important;
+}
+
+.universe-section {
+  position: relative;
+  z-index: 20;
+  min-height: 100vh;
+  padding: 100px 20px;
+  box-sizing: border-box;
+  text-align: center;
+  color: white;
+  background: radial-gradient(
+    circle at center,
+    #38205f,
+    #130b27 55%,
+    #05030d
+  );
+}
+
+.universe-section h1 {
+  font-size: 2.5rem;
+  color: #e5c7ff;
+}
+
+.universe-content {
+  margin: 60px auto;
+}
+
+.planet {
+  font-size: 100px;
+  animation: floatPlanet 4s ease-in-out infinite;
+}
+
+#backBtn {
+  padding: 12px 24px;
+  border: 1px solid #c9a7ff;
+  border-radius: 30px;
+  color: white;
+  background: #38205f;
+  cursor: pointer;
+}
+
+@keyframes floatPlanet {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
