@@ -203,7 +203,6 @@ const planetData = {
     name: "🪐 Saturn",
     description: "Saturn is famous for its magnificent rings, made mostly of countless pieces of ice and rock. It is a giant planet made primarily of hydrogen and helium."
   }
-    
   mars: {
     name: "🔴 Mars",
     description: "Mars is known as the Red Planet because of iron minerals in its soil. It has the largest volcano in the Solar System, Olympus Mons, and evidence of ancient flowing water."
