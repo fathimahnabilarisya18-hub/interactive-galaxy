@@ -161,3 +161,13 @@ document.getElementById("exploreBtn").addEventListener("click", () => {
 
 resize();
 animate();
+/* Make the Explore button clickable */
+#galaxy {
+  z-index: 0;
+}
+
+#exploreBtn {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
