@@ -211,3 +211,145 @@ button:hover {
     padding: 65px 15px;
   }
 }
+
+/* ===== 3D PLANET SYSTEM ===== */
+
+.planet-sphere {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset -15px -12px 22px rgba(0, 0, 0, 0.75),
+    inset 7px 5px 13px rgba(255, 255, 255, 0.25),
+    0 0 25px rgba(170, 120, 255, 0.2);
+  animation: planetFloat 5s ease-in-out infinite;
+}
+
+.planet-sphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(255,255,255,0.35),
+      transparent 35%,
+      rgba(0,0,0,0.55) 85%
+    );
+}
+
+.planet-sphere::after {
+  content: "";
+  position: absolute;
+  width: 35%;
+  height: 25%;
+  top: 12%;
+  left: 15%;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  filter: blur(12px);
+}
+
+/* MERCURY */
+
+.mercury {
+  background:
+    radial-gradient(circle at 35% 30%, #bcb7b0, #77716c 48%, #29272b 100%);
+}
+
+/* VENUS */
+
+.venus {
+  background:
+    repeating-linear-gradient(
+      165deg,
+      #f6cf91 0px,
+      #d58d50 8px,
+      #a95e38 15px,
+      #f0b66e 22px
+    );
+}
+
+/* EARTH */
+
+.earth {
+  background:
+    radial-gradient(circle at 65% 30%, #61c7ff, #1766b5 55%, #061b50 100%);
+}
+
+.earth::before {
+  background:
+    radial-gradient(ellipse at 35% 40%, #4b9c61 0 12%, transparent 13%),
+    radial-gradient(ellipse at 65% 65%, #78a94f 0 13%, transparent 14%),
+    linear-gradient(110deg, transparent, rgba(0,0,0,0.65));
+}
+
+/* MARS */
+
+.mars {
+  background:
+    radial-gradient(circle at 35% 30%, #ffb17c, #c34d2e 55%, #501c20 100%);
+}
+
+/* JUPITER */
+
+.jupiter {
+  background:
+    repeating-linear-gradient(
+      175deg,
+      #e7c49e 0px,
+      #a96d4e 10px,
+      #f0d5b4 19px,
+      #87513d 27px
+    );
+}
+
+/* SATURN */
+
+.saturn {
+  background:
+    repeating-linear-gradient(
+      160deg,
+      #e6d1a2 0px,
+      #b99b69 10px,
+      #f4dfb6 18px,
+      #987b53 27px
+    );
+}
+
+/* URANUS */
+
+.uranus {
+  background:
+    radial-gradient(circle at 35% 30%, #d2ffff, #77d4dc 55%, #286e8c 100%);
+}
+
+/* NEPTUNE */
+
+.neptune {
+  background:
+    radial-gradient(circle at 35% 30%, #76baff, #2255c7 55%, #07164e 100%);
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes planetFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.planet-card:hover .planet-sphere {
+  transform: scale(1.12);
+  filter: brightness(1.2);
+  box-shadow: 0 0 35px rgba(160, 110, 255, 0.55);
+}
