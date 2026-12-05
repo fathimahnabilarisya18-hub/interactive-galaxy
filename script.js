@@ -180,3 +180,51 @@ backBtn.addEventListener("click", () => {
   welcomeContent.style.display = "flex";
   document.body.style.overflow = "hidden";
 });
+
+// ===== INTERACTIVE PLANETS =====
+
+const planetData = {
+  mercury: {
+    name: "☿ Mercury",
+    description: "Mercury is the smallest planet in our Solar System and the closest planet to the Sun. Despite its proximity to the Sun, it is not the hottest planet."
+  },
+
+  venus: {
+    name: "🟠 Venus",
+    description: "Venus is the hottest planet in our Solar System. Its thick atmosphere traps heat, creating an extreme greenhouse effect."
+  },
+
+  earth: {
+    name: "🌍 Earth",
+    description: "Earth is our home planet. It is the only known world to support life, with liquid water covering most of its surface."
+  },
+
+  saturn: {
+    name: "🪐 Saturn",
+    description: "Saturn is famous for its magnificent rings, made mostly of countless pieces of ice and rock. It is a giant planet made primarily of hydrogen and helium."
+  }
+};
+
+const planetCards = document.querySelectorAll(".planet-card");
+const planetInfo = document.getElementById("planetInfo");
+const planetName = document.getElementById("planetName");
+const planetDescription = document.getElementById("planetDescription");
+
+planetCards.forEach(card => {
+  card.addEventListener("click", () => {
+    const selectedPlanet = card.dataset.planet;
+    const information = planetData[selectedPlanet];
+
+    if (!information) return;
+
+    planetName.textContent = information.name;
+    planetDescription.textContent = information.description;
+
+    planetInfo.classList.remove("hidden");
+
+    planetInfo.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+});
