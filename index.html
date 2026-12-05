@@ -22,10 +22,36 @@
     <p>Every star has a story. Every galaxy holds a mystery.</p>
 
     <div class="universe-content">
-      <div class="planet">🪐</div>
-      <h2>Welcome, Explorer</h2>
-      <p>Your journey through the universe begins here.</p>
-    </div>
+  <h2>Choose Your Planet</h2>
+  <p>Every planet holds a different mystery.</p>
+
+  <div class="planet-container">
+    <button class="planet-card" data-planet="mercury">
+      ☿️
+      <span>Mercury</span>
+    </button>
+
+    <button class="planet-card" data-planet="venus">
+      🟠
+      <span>Venus</span>
+    </button>
+
+    <button class="planet-card" data-planet="earth">
+      🌍
+      <span>Earth</span>
+    </button>
+
+    <button class="planet-card" data-planet="saturn">
+      🪐
+      <span>Saturn</span>
+    </button>
+  </div>
+
+  <div id="planetInfo" class="planet-info hidden">
+    <h2 id="planetName"></h2>
+    <p id="planetDescription"></p>
+  </div>
+</div>
 
     <button id="backBtn">← Back to Galaxy</button>
   </section>
