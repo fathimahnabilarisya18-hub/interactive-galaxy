@@ -165,13 +165,18 @@ animate();
 const exploreBtn = document.getElementById("exploreBtn");
 const universeSection = document.getElementById("universeSection");
 const backBtn = document.getElementById("backBtn");
+const welcomeContent = document.querySelector(".content");
 
 exploreBtn.addEventListener("click", () => {
+  welcomeContent.style.display = "none";
   universeSection.classList.remove("hidden");
-  document.body.classList.add("exploring");
+  universeSection.style.display = "block";
+  document.body.style.overflow = "auto";
 });
 
 backBtn.addEventListener("click", () => {
+  universeSection.style.display = "none";
   universeSection.classList.add("hidden");
-  document.body.classList.remove("exploring");
+  welcomeContent.style.display = "flex";
+  document.body.style.overflow = "hidden";
 });
