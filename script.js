@@ -171,3 +171,17 @@ animate();
   z-index: 10;
   pointer-events: auto;
 }
+// EXPLORE THE UNIVERSE
+const exploreBtn = document.getElementById("exploreBtn");
+const universeSection = document.getElementById("universeSection");
+const backBtn = document.getElementById("backBtn");
+
+exploreBtn.addEventListener("click", () => {
+  universeSection.classList.remove("hidden");
+  document.body.classList.add("exploring");
+});
+
+backBtn.addEventListener("click", () => {
+  universeSection.classList.add("hidden");
+  document.body.classList.remove("exploring");
+});
