@@ -203,6 +203,26 @@ const planetData = {
     name: "🪐 Saturn",
     description: "Saturn is famous for its magnificent rings, made mostly of countless pieces of ice and rock. It is a giant planet made primarily of hydrogen and helium."
   }
+    
+  mars: {
+    name: "🔴 Mars",
+    description: "Mars is known as the Red Planet because of iron minerals in its soil. It has the largest volcano in the Solar System, Olympus Mons, and evidence of ancient flowing water."
+  },
+
+  jupiter: {
+    name: "🟤 Jupiter",
+    description: "Jupiter is the largest planet in our Solar System. It has a giant storm called the Great Red Spot, which has been raging for centuries. Jupiter also has many fascinating moons."
+  },
+
+  uranus: {
+    name: "🩵 Uranus",
+    description: "Uranus is an ice giant with a beautiful blue-green color caused by methane in its atmosphere. It rotates on its side, making its seasons extremely unusual."
+  },
+
+  neptune: {
+    name: "🔵 Neptune",
+    description: "Neptune is the eighth and most distant planet from the Sun. It is a cold, deep-blue ice giant with incredibly powerful winds."
+  }
 };
 
 const planetCards = document.querySelectorAll(".planet-card");
