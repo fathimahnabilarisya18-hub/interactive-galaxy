@@ -120,3 +120,94 @@ button:hover {
   height: 100%;
   overflow-y: auto;
 }
+
+/* ===== PLANET EXPLORER ===== */
+
+.planet-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 24px;
+  width: min(850px, 95%);
+  margin: 55px auto;
+}
+
+.planet-card {
+  position: relative;
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border: 1px solid rgba(205, 160, 255, 0.25);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #fff;
+  font-size: 55px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 35px rgba(120, 50, 200, 0.12);
+  transition: transform 0.35s ease,
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.planet-card span {
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #e4d2ff;
+}
+
+.planet-card:hover {
+  transform: translateY(-12px) scale(1.04);
+  border-color: rgba(210, 170, 255, 0.8);
+  box-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
+}
+
+.planet-info {
+  width: min(650px, 90%);
+  margin: 35px auto;
+  padding: 30px;
+  border: 1px solid rgba(205, 160, 255, 0.3);
+  border-radius: 22px;
+  background: rgba(30, 15, 55, 0.75);
+  box-shadow: 0 0 40px rgba(130, 70, 220, 0.15);
+  animation: revealPlanet 0.6s ease;
+}
+
+.planet-info h2 {
+  color: #e6caff;
+  margin-bottom: 15px;
+}
+
+.planet-info p {
+  color: #d8c6f5;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+@keyframes revealPlanet {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .planet-container {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    gap: 14px;
+  }
+
+  .planet-card {
+    min-height: 135px;
+    font-size: 43px;
+  }
+
+  .universe-section {
+    padding: 65px 15px;
+  }
+}
