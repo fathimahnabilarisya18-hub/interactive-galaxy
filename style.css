@@ -687,3 +687,14 @@ button:hover {
     margin: 30px auto 55px;
   }
 }
+
+/* TEMPORARY SOLAR SYSTEM TEST */
+
+.solar-system {
+  background: rgba(255, 0, 0, 0.12) !important;
+  outline: 2px solid red !important;
+}
+
+.orbit {
+  border: 2px solid yellow !important;
+}
