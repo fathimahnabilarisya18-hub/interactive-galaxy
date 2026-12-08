@@ -353,3 +353,36 @@ button:hover {
   filter: brightness(1.2);
   box-shadow: 0 0 35px rgba(160, 110, 255, 0.55);
 }
+
+/* ===== SATURN RINGS ===== */
+
+.saturn-system {
+  position: relative;
+  width: 125px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saturn-system .planet-sphere {
+  z-index: 2;
+  width: 75px;
+  height: 75px;
+}
+
+.saturn-ring {
+  position: absolute;
+  width: 125px;
+  height: 43px;
+  border: 9px solid rgba(222, 190, 139, 0.9);
+  border-left-color: rgba(255, 225, 180, 0.45);
+  border-right-color: rgba(255, 225, 180, 0.75);
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  box-shadow: 0 0 12px rgba(240, 200, 140, 0.25);
+}
+
+.saturn-system:hover .saturn-ring {
+  box-shadow: 0 0 22px rgba(255, 210, 150, 0.65);
+}
