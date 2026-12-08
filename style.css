@@ -151,6 +151,238 @@ button:hover {
               box-shadow 0.35s ease;
 }
 
+/* =================================
+   INTERACTIVE SOLAR SYSTEM
+================================= */
+
+.solar-system {
+  position: relative;
+  width: min(850px, 95vw);
+  aspect-ratio: 1 / 1;
+  margin: 65px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* THE SUN */
+
+.sun {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff8c7,
+    #ffcb45 35%,
+    #ff7b25 70%,
+    #b82d10
+  );
+
+  box-shadow:
+    0 0 20px #ffb52e,
+    0 0 50px rgba(255, 145, 30, 0.8),
+    0 0 100px rgba(255, 95, 20, 0.35);
+
+  animation: sunPulse 3s ease-in-out infinite;
+}
+
+.sun span {
+  font-size: 42px;
+  color: #fff8d6;
+}
+
+/* ORBIT PATHS */
+
+.orbit {
+  position: absolute;
+  border: 1px solid rgba(200, 170, 255, 0.23);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: orbitSpin linear infinite;
+}
+
+.orbit-1 {
+  width: 130px;
+  height: 130px;
+  animation-duration: 7s;
+}
+
+.orbit-2 {
+  width: 190px;
+  height: 190px;
+  animation-duration: 11s;
+}
+
+.orbit-3 {
+  width: 255px;
+  height: 255px;
+  animation-duration: 15s;
+}
+
+.orbit-4 {
+  width: 320px;
+  height: 320px;
+  animation-duration: 19s;
+}
+
+.orbit-5 {
+  width: 400px;
+  height: 400px;
+  animation-duration: 25s;
+}
+
+.orbit-6 {
+  width: 500px;
+  height: 500px;
+  animation-duration: 31s;
+}
+
+.orbit-7 {
+  width: 610px;
+  height: 610px;
+  animation-duration: 38s;
+}
+
+.orbit-8 {
+  width: 730px;
+  height: 730px;
+  animation-duration: 46s;
+}
+
+/* ORBIT PLANETS */
+
+.orbit-planet {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  box-shadow: 0 0 15px currentColor;
+}
+
+.mercury-dot {
+  width: 9px;
+  height: 9px;
+  background: #aaa39a;
+  color: #aaa39a;
+}
+
+.venus-dot {
+  width: 13px;
+  height: 13px;
+  background: #e7a65d;
+  color: #e7a65d;
+}
+
+.earth-dot {
+  width: 15px;
+  height: 15px;
+  background: #349cff;
+  color: #349cff;
+}
+
+.mars-dot {
+  width: 12px;
+  height: 12px;
+  background: #dc6345;
+  color: #dc6345;
+}
+
+.jupiter-dot {
+  width: 23px;
+  height: 23px;
+  background: #d6a47b;
+  color: #d6a47b;
+}
+
+.saturn-dot {
+  width: 20px;
+  height: 20px;
+  background: #e8d0a0;
+  color: #e8d0a0;
+}
+
+.uranus-dot {
+  width: 17px;
+  height: 17px;
+  background: #8ce1e9;
+  color: #8ce1e9;
+}
+
+.neptune-dot {
+  width: 17px;
+  height: 17px;
+  background: #3978ff;
+  color: #3978ff;
+}
+
+/* ANIMATIONS */
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 20px #ffb52e,
+      0 0 50px rgba(255, 145, 30, 0.8),
+      0 0 100px rgba(255, 95, 20, 0.35);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 30px #ffcf58,
+      0 0 70px rgba(255, 145, 30, 0.95),
+      0 0 130px rgba(255, 95, 20, 0.5);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .solar-system {
+    width: 95vw;
+    margin: 45px auto;
+  }
+
+  .orbit-1 { width: 90px; height: 90px; }
+  .orbit-2 { width: 125px; height: 125px; }
+  .orbit-3 { width: 165px; height: 165px; }
+  .orbit-4 { width: 205px; height: 205px; }
+  .orbit-5 { width: 250px; height: 250px; }
+  .orbit-6 { width: 300px; height: 300px; }
+  .orbit-7 { width: 350px; height: 350px; }
+  .orbit-8 { width: 400px; height: 400px; }
+
+  .sun {
+    width: 48px;
+    height: 48px;
+  }
+
+  .sun span {
+    font-size: 28px;
+  }
+}
+
 .planet-card span {
   font-size: 15px;
   letter-spacing: 2px;
