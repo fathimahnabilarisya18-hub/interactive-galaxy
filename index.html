@@ -9,74 +9,129 @@
 
 <body>
 
+  <!-- GALAXY BACKGROUND -->
   <canvas id="galaxy"></canvas>
 
+  <!-- WELCOME PAGE -->
   <div class="content">
     <h1>Welcome to My Galaxy</h1>
     <p>A little universe, made with imagination.</p>
     <button id="exploreBtn">Explore the Universe ✨</button>
   </div>
 
+  <!-- UNIVERSE PAGE -->
   <section id="universeSection" class="universe-section hidden">
+
     <h1>Explore the Universe</h1>
     <p>Every star has a story. Every galaxy holds a mystery.</p>
 
-   <div class="planet-container">
+    <!-- SOLAR SYSTEM -->
+    <div class="solar-system">
 
-  <button class="planet-card" data-planet="mercury">
-    <span class="planet-sphere mercury"></span>
-    <span>Mercury</span>
-  </button>
+      <div class="sun">
+        <span>☀</span>
+      </div>
 
-  <button class="planet-card" data-planet="venus">
-    <span class="planet-sphere venus"></span>
-    <span>Venus</span>
-  </button>
+      <div class="orbit orbit-1">
+        <span class="orbit-planet mercury-dot"></span>
+      </div>
 
-  <button class="planet-card" data-planet="earth">
-    <span class="planet-sphere earth"></span>
-    <span>Earth</span>
-  </button>
+      <div class="orbit orbit-2">
+        <span class="orbit-planet venus-dot"></span>
+      </div>
 
-  <button class="planet-card" data-planet="mars">
-    <span class="planet-sphere mars"></span>
-    <span>Mars</span>
-  </button>
+      <div class="orbit orbit-3">
+        <span class="orbit-planet earth-dot"></span>
+      </div>
 
-  <button class="planet-card" data-planet="jupiter">
-    <span class="planet-sphere jupiter"></span>
-    <span>Jupiter</span>
-  </button>
+      <div class="orbit orbit-4">
+        <span class="orbit-planet mars-dot"></span>
+      </div>
 
-  <button class="planet-card" data-planet="saturn">
-  <span class="saturn-system">
-    <span class="saturn-ring"></span>
-    <span class="planet-sphere saturn"></span>
-  </span>
-  <span>Saturn</span>
-</button>
+      <div class="orbit orbit-5">
+        <span class="orbit-planet jupiter-dot"></span>
+      </div>
 
-  <button class="planet-card" data-planet="uranus">
-    <span class="planet-sphere uranus"></span>
-    <span>Uranus</span>
-  </button>
+      <div class="orbit orbit-6">
+        <span class="orbit-planet saturn-dot"></span>
+      </div>
 
-  <button class="planet-card" data-planet="neptune">
-    <span class="planet-sphere neptune"></span>
-    <span>Neptune</span>
-  </button>
+      <div class="orbit orbit-7">
+        <span class="orbit-planet uranus-dot"></span>
+      </div>
 
-</div>
+      <div class="orbit orbit-8">
+        <span class="orbit-planet neptune-dot"></span>
+      </div>
 
-  <div id="planetInfo" class="planet-info hidden">
-    <h2 id="planetName"></h2>
-    <p id="planetDescription"></p>
-  </div>
-</div>
+    </div>
+    <!-- END SOLAR SYSTEM -->
 
+    <!-- PLANET COLLECTION -->
+    <h2>Choose Your Planet</h2>
+    <p>Every planet holds a different mystery.</p>
+
+    <div class="planet-container">
+
+      <button class="planet-card" data-planet="mercury">
+        <span class="planet-sphere mercury"></span>
+        <span>Mercury</span>
+      </button>
+
+      <button class="planet-card" data-planet="venus">
+        <span class="planet-sphere venus"></span>
+        <span>Venus</span>
+      </button>
+
+      <button class="planet-card" data-planet="earth">
+        <span class="planet-sphere earth"></span>
+        <span>Earth</span>
+      </button>
+
+      <button class="planet-card" data-planet="mars">
+        <span class="planet-sphere mars"></span>
+        <span>Mars</span>
+      </button>
+
+      <button class="planet-card" data-planet="jupiter">
+        <span class="planet-sphere jupiter"></span>
+        <span>Jupiter</span>
+      </button>
+
+      <button class="planet-card" data-planet="saturn">
+        <span class="saturn-system">
+          <span class="saturn-ring"></span>
+          <span class="planet-sphere saturn"></span>
+        </span>
+        <span>Saturn</span>
+      </button>
+
+      <button class="planet-card" data-planet="uranus">
+        <span class="planet-sphere uranus"></span>
+        <span>Uranus</span>
+      </button>
+
+      <button class="planet-card" data-planet="neptune">
+        <span class="planet-sphere neptune"></span>
+        <span>Neptune</span>
+      </button>
+
+    </div>
+    <!-- END PLANET COLLECTION -->
+
+    <!-- PLANET INFORMATION -->
+    <div id="planetInfo" class="planet-info hidden">
+      <h2 id="planetName"></h2>
+      <p id="planetDescription"></p>
+    </div>
+
+    <!-- BACK BUTTON -->
     <button id="backBtn">← Back to Galaxy</button>
+
   </section>
 
+  <!-- JAVASCRIPT -->
   <script src="script.js"></script>
+
 </body>
 </html>
