@@ -618,3 +618,61 @@ button:hover {
 .saturn-system:hover .saturn-ring {
   box-shadow: 0 0 22px rgba(255, 210, 150, 0.65);
 }
+
+/* ===== SOLAR SYSTEM VISIBILITY FIX ===== */
+
+.universe-section {
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  padding-top: 55px;
+}
+
+.solar-system {
+  position: relative;
+  display: flex;
+  width: min(730px, 94vw);
+  aspect-ratio: 1 / 1;
+  margin: 35px auto 70px;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  margin-top: 0;
+  margin-left: 0;
+}
+
+.orbit-1 { width: 130px; height: 130px; }
+.orbit-2 { width: 190px; height: 190px; }
+.orbit-3 { width: 255px; height: 255px; }
+.orbit-4 { width: 320px; height: 320px; }
+.orbit-5 { width: 400px; height: 400px; }
+.orbit-6 { width: 500px; height: 500px; }
+.orbit-7 { width: 610px; height: 610px; }
+.orbit-8 { width: 730px; height: 730px; }
+
+.orbit {
+  translate: -50% -50%;
+}
+
+@media (max-width: 600px) {
+  .solar-system {
+    width: 94vw;
+    margin: 30px auto 55px;
+  }
+}
