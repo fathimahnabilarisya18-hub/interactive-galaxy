@@ -201,62 +201,73 @@ button:hover {
 
 /* ORBIT PATHS */
 
+/* ===== ELLIPTICAL PLANET ORBITS ===== */
+
 .orbit {
   position: absolute;
-  border: 1px solid rgba(200, 170, 255, 0.23);
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(190, 160, 255, 0.28);
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  transform: translate(-50%, -50%);
   animation: orbitSpin linear infinite;
 }
 
 .orbit-1 {
-  width: 130px;
-  height: 130px;
+  width: 125px;
+  height: 105px;
   animation-duration: 7s;
 }
 
 .orbit-2 {
-  width: 190px;
-  height: 190px;
+  width: 185px;
+  height: 155px;
   animation-duration: 11s;
 }
 
 .orbit-3 {
-  width: 255px;
-  height: 255px;
+  width: 250px;
+  height: 205px;
   animation-duration: 15s;
 }
 
 .orbit-4 {
-  width: 320px;
-  height: 320px;
+  width: 315px;
+  height: 260px;
   animation-duration: 19s;
 }
 
 .orbit-5 {
-  width: 400px;
-  height: 400px;
+  width: 390px;
+  height: 320px;
   animation-duration: 25s;
 }
 
 .orbit-6 {
-  width: 500px;
-  height: 500px;
+  width: 475px;
+  height: 390px;
   animation-duration: 31s;
 }
 
 .orbit-7 {
-  width: 610px;
-  height: 610px;
+  width: 565px;
+  height: 465px;
   animation-duration: 38s;
 }
 
 .orbit-8 {
-  width: 730px;
-  height: 730px;
+  width: 660px;
+  height: 545px;
   animation-duration: 46s;
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 /* ORBIT PLANETS */
